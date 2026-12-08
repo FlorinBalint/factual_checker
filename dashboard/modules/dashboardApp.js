@@ -6,7 +6,7 @@ import { DataManager } from './dataManager.js';
 import { ChartsManager } from './chartsManager.js';
 import { TableManager } from './tableManager.js';
 import { PaginationManager } from './paginationManager.js';
-import { translate } from './i18n/i18n.js';
+import { translate, setLanguage, getCurrentLanguage } from './i18n/i18n.js';
 import { MSG } from './i18n/messages.js';
 
 export class DashboardApp {
@@ -26,6 +26,10 @@ export class DashboardApp {
   async init() {
     try {
       this.translateStaticContent();
+      document.documentElement.lang = getCurrentLanguage();
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === getCurrentLanguage());
+      });
       this.showLoading(true);
       this.setupDefaultValues();
       this.setupEventListeners();
@@ -70,6 +74,11 @@ export class DashboardApp {
     document.getElementById('topPoliticiansPerPage').addEventListener('change', (e) => {
       this.paginationManager.setTopPoliticiansPagination(1, parseInt(e.target.value));
       this.generateTopPoliticiansChart();
+    });
+
+    // Language picker
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => this.changeLanguage(btn.dataset.lang));
     });
   }
 
@@ -237,6 +246,32 @@ export class DashboardApp {
     this.generatePartyChart();
     this.generateTable();
     this.updateChartTitles();
+  }
+
+  /**
+   * Switch the dashboard language and re-render all content.
+   */
+  async changeLanguage(lang) {
+    await setLanguage(lang);
+    document.documentElement.lang = lang;
+    this.translateStaticContent();
+
+    // Update "All parties" option (rebuilt by setupFilters, no data-i18n)
+    const allPartiesOption = document.querySelector('#partyFilter option[value=""]');
+    if (allPartiesOption) {
+      allPartiesOption.textContent = translate(MSG.ALL_PARTIES);
+    }
+
+    this.generateDashboard();
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+
+    // Update URL param
+    const url = new URL(window.location);
+    url.searchParams.set('lang', lang);
+    window.history.replaceState({}, '', url);
   }
 
   /**
