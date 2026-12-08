@@ -15,49 +15,48 @@
 
 <body>
   <div class="container">
-    <h1><span class="emoji">📊</span> <span class="gradient-text">Dashboard Credibilitate Politicieni</span></h1>
+    <h1><span class="emoji">📊</span> <span class="gradient-text" data-i18n="dashboard_title">Dashboard Credibilitate Politicieni</span></h1>
 
     <div class="status-zone" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
-      <div style="font-size: 1.2em; margin-bottom: 10px;">📊 Date actualizate automat</div>
-      <div style="font-size: 0.9em; opacity: 0.9;">Datele sunt actualizate zilnic și afișate automat</div>
+      <div style="font-size: 1.2em; margin-bottom: 10px;" data-i18n="status_title">📊 Date actualizate automat</div>
+      <div style="font-size: 0.9em; opacity: 0.9;" data-i18n="status_description">Datele sunt actualizate zilnic și afișate automat</div>
     </div>
 
     <!-- Information about credibility calculation -->
     <div style="background: white; padding: 20px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-left: 4px solid #3498db;">
       <h3 style="margin-bottom: 15px; color: #2c3e50; display: flex; align-items: center; gap: 10px;">
         <span style="font-size: 1.5em;">ℹ️</span>
-        Despre calcularea credibilității
+        <span data-i18n="about_credibility">Despre calcularea credibilității</span>
       </h3>
       <div style="line-height: 1.6; color: #34495e;">
         <p style="margin-bottom: 15px;">
-          <strong>Sursa datelor:</strong> Toate declarațiile politicienilor sunt verificate și clasificate de <a href="https://factual.ro" target="_blank" style="color: #3498db; text-decoration: none; font-weight: bold;">Factual.ro</a>, 
-          o platformă independentă de verificare a faptelor din România.
+          <strong data-i18n="data_source_label">Sursa datelor:</strong> <span data-i18n="data_source_text">Toate declarațiile politicienilor sunt verificate și clasificate de</span> <a href="https://factual.ro" target="_blank" style="color: #3498db; text-decoration: none; font-weight: bold;" data-i18n="data_source_link_text">Factual.ro</a><span data-i18n="data_source_suffix">, o platformă independentă de verificare a faptelor din România.</span>
         </p>
         <p style="margin-bottom: 15px;">
-          <strong>Calculul credibilității:</strong> Scorul de credibilitate se calculează pe baza unei medii ponderate a tuturor declarațiilor verificate:
+          <strong data-i18n="credibility_calc_label">Calculul credibilității:</strong> <span data-i18n="credibility_calc_text">Scorul de credibilitate se calculează pe baza unei medii ponderate a tuturor declarațiilor verificate:</span>
         </p>
-        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0; font-family: 'Courier New', monospace; font-size: 0.9em;">
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0; font-family: 'Courier New', monospace; font-size: 0.9em;" data-i18n="credibility_formula">
           Credibilitate (%) = (Declarații adevărate × 100% + Declarații parțial adevărate × 75% + Declarații trunchiate × 25%) ÷ Total declarații verificate
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="width: 12px; height: 12px; background: #0e9245; border-radius: 50%; display: inline-block;"></span>
-            <span style="font-size: 0.9em;"><strong>Adevărate:</strong> 100% punctaj</span>
+            <span style="font-size: 0.9em;" data-i18n="true_score">Adevărate: 100% punctaj</span>
           </div>
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="width: 12px; height: 12px; background: #5bec98; border-radius: 50%; display: inline-block;"></span>
-            <span style="font-size: 0.9em;"><strong>Parțial adevărate:</strong> 75% punctaj</span>
+            <span style="font-size: 0.9em;" data-i18n="partial_true_score">Parțial adevărate: 75% punctaj</span>
           </div>
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="width: 12px; height: 12px; background: #e47e7e; border-radius: 50%; display: inline-block;"></span>
-            <span style="font-size: 0.9em;"><strong>Trunchiate:</strong> 25% punctaj</span>
+            <span style="font-size: 0.9em;" data-i18n="truncated_score">Trunchiate: 25% punctaj</span>
           </div>
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="width: 12px; height: 12px; background: #e74c3c; border-radius: 50%; display: inline-block;"></span>
-            <span style="font-size: 0.9em;"><strong>False:</strong> 0% punctaj</span>
+            <span style="font-size: 0.9em;" data-i18n="false_score">False: 0% punctaj</span>
           </div>
         </div>
-        <p style="margin-top: 15px; font-size: 0.9em; color: #7f8c8d; font-style: italic;">
+        <p style="margin-top: 15px; font-size: 0.9em; color: #7f8c8d; font-style: italic;" data-i18n="unverifiable_note">
           * Declarațiile "Imposibil de verificat" nu sunt incluse în calculul credibilității.
         </p>
       </div>
@@ -65,7 +64,7 @@
 
     <div class="loading" id="loading">
       <div class="spinner"></div>
-      <div>Se procesează datele...</div>
+      <div data-i18n="loading_data">Se procesează datele...</div>
     </div>
 
     <div id="dashboard" style="display: none;">
@@ -74,16 +73,16 @@
       <!-- Filters -->
       <div
         style="background: white; padding: 20px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
-        <h3 style="margin-bottom: 15px; color: #2c3e50;">🔍 Filtre <span style="font-size: 0.8em; color: #7f8c8d; font-weight: normal;">(se aplică doar la Top Politicieni și Distribuția pe partide)</span></h3>
+        <h3 style="margin-bottom: 15px; color: #2c3e50;"><span data-i18n="filters_title">🔍 Filtre</span> <span style="font-size: 0.8em; color: #7f8c8d; font-weight: normal;" data-i18n="filters_note">(se aplică doar la Top Politicieni și Distribuția pe partide)</span></h3>
         <div class="row g-3">
           <div class="col-lg-3 col-md-6">
-            <label style="display: block; margin-bottom: 5px; font-weight: 600;">Partid:</label>
+            <label style="display: block; margin-bottom: 5px; font-weight: 600;" data-i18n="filter_party">Partid:</label>
             <select id="partyFilter" style="width: 100%; padding: 8px; border: 2px solid #ecf0f1; border-radius: 8px;">
-              <option value="">Toate partidele</option>
+              <option value="" data-i18n="all_parties">Toate partidele</option>
             </select>
           </div>
           <div class="col-lg-3 col-md-6">
-            <label style="display: block; margin-bottom: 5px; font-weight: 600;">Credibilitate minimă:</label>
+            <label style="display: block; margin-bottom: 5px; font-weight: 600;" data-i18n="filter_min_credibility">Credibilitate minimă:</label>
             <input type="range" id="credibilityFilter" min="0" max="100" value="0" style="width: 100%;"
               oninput="document.getElementById('credibilityValue').textContent = this.value + '%'">
             <div style="text-align: center; color: #7f8c8d; font-size: 0.9em;">
@@ -91,29 +90,29 @@
             </div>
           </div>
           <div class="col-lg-3 col-md-6">
-            <label style="display: block; margin-bottom: 5px; font-weight: 600;">Căutare nume:</label>
-            <input type="text" id="nameFilter" placeholder="Căută politician..."
+            <label style="display: block; margin-bottom: 5px; font-weight: 600;" data-i18n="filter_search_name">Căutare nume:</label>
+            <input type="text" id="nameFilter" placeholder="Căută politician..." data-i18n-placeholder="filter_search_placeholder"
               style="width: 100%; padding: 8px; border: 2px solid #ecf0f1; border-radius: 8px;">
           </div>
           <div class="col-lg-3 col-md-6">
-            <label style="display: block; margin-bottom: 5px; font-weight: 600;">Minimum declarații:</label>
+            <label style="display: block; margin-bottom: 5px; font-weight: 600;" data-i18n="filter_min_statements">Minimum declarații:</label>
             <input type="number" id="minStatementsFilter" min="0" value="0" placeholder="0"
               style="width: 100%; padding: 8px; border: 2px solid #ecf0f1; border-radius: 8px;">
           </div>
         </div>
         <button id="applyFilters"
           style="margin-top: 15px; padding: 10px 30px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
-          Aplică filtrele
+<span data-i18n="apply_filters">Aplică filtrele</span>
         </button>
       </div>
 
       <div class="row g-4 mb-4">
         <div class="col-lg-6">
           <div class="chart-card">
-            <div class="chart-title">Cei mai credibili politicieni <span style="font-size: 0.8em; color: #7f8c8d;">(filtrat)</span></div>
+            <div class="chart-title"><span data-i18n="top_politicians_title">Cei mai credibili politicieni</span> <span style="font-size: 0.8em; color: #7f8c8d;" data-i18n="filtered_suffix">(filtrat)</span></div>
             <div style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
               <div style="display: flex; gap: 10px; align-items: center;">
-                <label style="font-size: 0.9em; color: #7f8c8d;">Afișează:</label>
+                <label style="font-size: 0.9em; color: #7f8c8d;" data-i18n="display_label">Afișează:</label>
                 <select id="topPoliticiansPerPage" style="padding: 5px 8px; border: 1px solid #ddd; border-radius: 4px;">
                   <option value="10" selected>10</option>
                   <option value="15">15</option>
@@ -129,7 +128,7 @@
 
         <div class="col-lg-6">
           <div class="chart-card">
-            <div class="chart-title">Distribuția pe partide <span style="font-size: 0.8em; color: #7f8c8d;">(filtrat)</span></div>
+            <div class="chart-title"><span data-i18n="party_distribution_title">Distribuția pe partide</span> <span id="partyFilterTag" style="font-size: 0.8em; color: #7f8c8d;" data-i18n="filtered_suffix">(filtrat)</span></div>
             <canvas id="partyChart"></canvas>
           </div>
         </div>
@@ -139,8 +138,8 @@
         <div class="row mb-3">
           <div class="col-lg-6 col-md-12 mb-3 mb-lg-0">
             <div class="chart-title" style="line-height: 1.4; text-align: left;">
-              Tabel complet - Toți politicienii<br>
-              <span style="font-size: 0.75em; color: #7f8c8d; font-weight: normal;">
+              <span data-i18n="table_title">Tabel complet - Toți politicienii</span><br>
+              <span style="font-size: 0.75em; color: #7f8c8d; font-weight: normal;" data-i18n="table_subtitle">
                 Nu este afectat de filtre. Click pe header pentru sortare.
               </span>
               <span id="resultCount" style="display: block; font-size: 0.8em; color: #34495e; margin-top: 5px;"></span>
@@ -149,12 +148,12 @@
           <div class="col-lg-6 col-md-12">
             <div class="d-flex flex-wrap gap-3 align-items-center justify-content-lg-end">
               <div class="d-flex align-items-center gap-2">
-                <label style="font-size: 0.9em; color: #7f8c8d; white-space: nowrap;">Rânduri per pagină:</label>
+                <label style="font-size: 0.9em; color: #7f8c8d; white-space: nowrap;" data-i18n="rows_per_page">Rânduri per pagină:</label>
                 <select id="rowsPerPage" style="padding: 5px 8px; border: 1px solid #ddd; border-radius: 4px;">
                   <option value="25">25</option>
                   <option value="50" selected>50</option>
                   <option value="100">100</option>
-                  <option value="all">Toate</option>
+                  <option value="all" data-i18n="all_rows">Toate</option>
                 </select>
               </div>
               <div id="pagination" style="display: flex; gap: 5px; align-items: center; flex-wrap: wrap;"></div>

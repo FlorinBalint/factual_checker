@@ -2,6 +2,9 @@
  * Charts Management Module
  * Handles Chart.js chart creation and updates
  */
+import { translate } from './i18n/i18n.js';
+import { MSG } from './i18n/messages.js';
+
 export class ChartsManager {
   constructor() {
     this.charts = {};
@@ -64,7 +67,7 @@ export class ChartsManager {
       data: {
         labels: data.map(p => p.nume),
         datasets: [{
-          label: 'Credibilitate (%)',
+          label: translate(MSG.CREDIBILITY_PERCENT),
           data: data.map(p => p.credibilitate === 0 ? 0.1 : p.credibilitate),
           backgroundColor: data.map((_, i) => `hsla(${200 + i * 10}, 70%, 60%, 0.8)`),
           borderColor: data.map((_, i) => `hsla(${200 + i * 10}, 70%, 50%, 1)`),
@@ -103,14 +106,14 @@ export class ChartsManager {
               label: function (context) {
                 const politician = data[context.dataIndex];
                 return [
-                  `Credibilitate: ${politician.credibilitate.toFixed(1)}%`,
-                  `Partid: ${politician.afiliere}`,
-                  `Total declarații: ${politician.numarDeclaratii}`,
-                  `Adevărate: ${politician.adevarate}`,
-                  `Parțial adevărate: ${politician.partialAdevarate}`,
-                  `False: ${politician.false}`,
-                  `Trunchiate: ${politician.trunchiate}`,
-                  `Imposibil verificat: ${politician.imposibilDeVerificat}`,
+                  `${translate(MSG.TOOLTIP_CREDIBILITY)}: ${politician.credibilitate.toFixed(1)}%`,
+                  `${translate(MSG.TOOLTIP_PARTY)}: ${politician.afiliere}`,
+                  `${translate(MSG.TOOLTIP_TOTAL_STATEMENTS)}: ${politician.numarDeclaratii}`,
+                  `${translate(MSG.TOOLTIP_TRUE)}: ${politician.adevarate}`,
+                  `${translate(MSG.TOOLTIP_PARTIAL_TRUE)}: ${politician.partialAdevarate}`,
+                  `${translate(MSG.TOOLTIP_FALSE)}: ${politician.false}`,
+                  `${translate(MSG.TOOLTIP_TRUNCATED)}: ${politician.trunchiate}`,
+                  `${translate(MSG.TOOLTIP_UNVERIFIABLE)}: ${politician.imposibilDeVerificat}`,
                 ];
               }
             }
@@ -192,9 +195,9 @@ export class ChartsManager {
               label: function (context) {
                 const party = partyData[context.dataIndex];
                 return [
-                  `Partid: ${party.party}`,
-                  `Politicieni: ${party.count}`,
-                  `Credibilitate medie: ${party.avgCredibility.toFixed(1)}%`
+                  `${translate(MSG.TOOLTIP_PARTY)}: ${party.party}`,
+                  `${translate(MSG.TOOLTIP_POLITICIANS)}: ${party.count}`,
+                  `${translate(MSG.TOOLTIP_AVG_CREDIBILITY)}: ${party.avgCredibility.toFixed(1)}%`
                 ];
               }
             }
@@ -209,13 +212,17 @@ export class ChartsManager {
   /**
    * Update chart title based on filter status
    */
-  updateChartTitle(chartSelector, isFiltered) {
-    const titleElement = document.querySelector(chartSelector);
-    if (titleElement) {
+  updateChartTitle(isFiltered) {
+    const tagEl = document.getElementById('partyFilterTag');
+    if (tagEl) {
       if (isFiltered) {
-        titleElement.innerHTML = 'Distribuția pe partide <span style="font-size: 0.8em; color: #e74c3c; font-weight: bold;">(FILTRAT)</span>';
+        tagEl.textContent = translate(MSG.FILTERED_TAG);
+        tagEl.style.color = '#e74c3c';
+        tagEl.style.fontWeight = 'bold';
       } else {
-        titleElement.innerHTML = 'Distribuția pe partide <span style="font-size: 0.8em; color: #7f8c8d;">(toate datele)</span>';
+        tagEl.textContent = translate(MSG.ALL_DATA_TAG);
+        tagEl.style.color = '#7f8c8d';
+        tagEl.style.fontWeight = 'normal';
       }
     }
   }

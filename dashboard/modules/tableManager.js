@@ -2,6 +2,9 @@
  * Table Management Module
  * Handles table generation, sorting, and display
  */
+import { translate } from './i18n/i18n.js';
+import { MSG } from './i18n/messages.js';
+
 export class TableManager {
   constructor(chartsManager) {
     this.chartsManager = chartsManager;
@@ -26,38 +29,38 @@ export class TableManager {
     // Update result count
     const resultCountEl = document.getElementById('resultCount');
     if (resultCountEl) {
-      resultCountEl.textContent = `(${pagination.totalItems} politicieni)`;
+      resultCountEl.textContent = `(${pagination.totalItems} ${translate(MSG.POLITICIANS_COUNT)})`;
     }
 
     table.innerHTML = `
       <thead>
         <tr>
-          <th onclick="window.tableSort('nume')" style="cursor: pointer;" title="Numele politicianului">
-            Nume<br><span class="sort-icon">${this.getSortIcon('nume')}</span>
+          <th onclick="window.tableSort('nume')" style="cursor: pointer;" title="${translate(MSG.HEADER_NAME_TOOLTIP)}">
+            ${translate(MSG.HEADER_NAME)}<br><span class="sort-icon">${this.getSortIcon('nume')}</span>
           </th>
-          <th onclick="window.tableSort('afiliere')" style="cursor: pointer;" title="Partidul politic de afiliere">
-            Partid<br><span class="sort-icon">${this.getSortIcon('afiliere')}</span>
+          <th onclick="window.tableSort('afiliere')" style="cursor: pointer;" title="${translate(MSG.HEADER_PARTY_TOOLTIP)}">
+            ${translate(MSG.HEADER_PARTY)}<br><span class="sort-icon">${this.getSortIcon('afiliere')}</span>
           </th>
-          <th onclick="window.tableSort('credibilitate')" style="cursor: pointer;" title="Procentul de credibilitate bazat pe declarațiile verificate">
-            Credibilitate<br><span class="sort-icon">${this.getSortIcon('credibilitate')}</span>
+          <th onclick="window.tableSort('credibilitate')" style="cursor: pointer;" title="${translate(MSG.HEADER_CREDIBILITY_TOOLTIP)}">
+            ${translate(MSG.HEADER_CREDIBILITY)}<br><span class="sort-icon">${this.getSortIcon('credibilitate')}</span>
           </th>
-          <th onclick="window.tableSort('numarDeclaratii')" style="cursor: pointer;" title="Numărul total de declarații verificate">
-            Total<br>declarații<br><span class="sort-icon">${this.getSortIcon('numarDeclaratii')}</span>
+          <th onclick="window.tableSort('numarDeclaratii')" style="cursor: pointer;" title="${translate(MSG.HEADER_TOTAL_TOOLTIP)}">
+            ${translate(MSG.HEADER_TOTAL_STATEMENTS)}<br><span class="sort-icon">${this.getSortIcon('numarDeclaratii')}</span>
           </th>
-          <th onclick="window.tableSort('adevarate')" style="cursor: pointer;" title="Numărul de declarații complet adevărate">
-            Adevărate<br><span class="sort-icon">${this.getSortIcon('adevarate')}</span>
+          <th onclick="window.tableSort('adevarate')" style="cursor: pointer;" title="${translate(MSG.HEADER_TRUE_TOOLTIP)}">
+            ${translate(MSG.HEADER_TRUE)}<br><span class="sort-icon">${this.getSortIcon('adevarate')}</span>
           </th>
-          <th onclick="window.tableSort('partialAdevarate')" style="cursor: pointer;" title="Numărul de declarații parțial adevărate">
-            Parțial<br>adevărate<br><span class="sort-icon">${this.getSortIcon('partialAdevarate')}</span>
+          <th onclick="window.tableSort('partialAdevarate')" style="cursor: pointer;" title="${translate(MSG.HEADER_PARTIAL_TRUE_TOOLTIP)}">
+            ${translate(MSG.HEADER_PARTIAL_TRUE)}<br><span class="sort-icon">${this.getSortIcon('partialAdevarate')}</span>
           </th>
-          <th onclick="window.tableSort('trunchiate')" style="cursor: pointer;" title="Numărul de declarații trunchiate sau scoase din context">
-            Trunchiate<br><span class="sort-icon">${this.getSortIcon('trunchiate')}</span>
+          <th onclick="window.tableSort('trunchiate')" style="cursor: pointer;" title="${translate(MSG.HEADER_TRUNCATED_TOOLTIP)}">
+            ${translate(MSG.HEADER_TRUNCATED)}<br><span class="sort-icon">${this.getSortIcon('trunchiate')}</span>
           </th>
-          <th onclick="window.tableSort('false')" style="cursor: pointer;" title="Numărul de declarații false">
-            False<br><span class="sort-icon">${this.getSortIcon('false')}</span>
+          <th onclick="window.tableSort('false')" style="cursor: pointer;" title="${translate(MSG.HEADER_FALSE_TOOLTIP)}">
+            ${translate(MSG.HEADER_FALSE)}<br><span class="sort-icon">${this.getSortIcon('false')}</span>
           </th>
-          <th onclick="window.tableSort('imposibilDeVerificat')" style="cursor: pointer;" title="Numărul de declarații imposibil de verificat">
-            Imposibil<br>verificat<br><span class="sort-icon">${this.getSortIcon('imposibilDeVerificat')}</span>
+          <th onclick="window.tableSort('imposibilDeVerificat')" style="cursor: pointer;" title="${translate(MSG.HEADER_UNVERIFIABLE_TOOLTIP)}">
+            ${translate(MSG.HEADER_UNVERIFIABLE)}<br><span class="sort-icon">${this.getSortIcon('imposibilDeVerificat')}</span>
           </th>
         </tr>
       </thead>

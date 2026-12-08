@@ -6,6 +6,8 @@ import { DataManager } from './dataManager.js';
 import { ChartsManager } from './chartsManager.js';
 import { TableManager } from './tableManager.js';
 import { PaginationManager } from './paginationManager.js';
+import { translate } from './i18n/i18n.js';
+import { MSG } from './i18n/messages.js';
 
 export class DashboardApp {
   constructor() {
@@ -23,6 +25,7 @@ export class DashboardApp {
    */
   async init() {
     try {
+      this.translateStaticContent();
       this.showLoading(true);
       this.setupDefaultValues();
       this.setupEventListeners();
@@ -37,7 +40,7 @@ export class DashboardApp {
       this.showLoading(false);
       this.showDashboard(true);
     } catch (error) {
-      this.showError('Nu s-au putut încărca datele politicienilor. Vă rugăm să reîncercați mai târziu.');
+      this.showError(translate(MSG.ERROR_LOADING_MESSAGE));
       this.showLoading(false);
     }
   }
@@ -76,7 +79,7 @@ export class DashboardApp {
   setupFilters() {
     const parties = this.dataManager.getParties();
     const partySelect = document.getElementById('partyFilter');
-    partySelect.innerHTML = '<option value="">Toate partidele</option>';
+    partySelect.innerHTML = `<option value="">${translate(MSG.ALL_PARTIES)}</option>`;
     
     parties.forEach(party => {
       const option = document.createElement('option');
@@ -99,35 +102,35 @@ export class DashboardApp {
     statsGrid.innerHTML = `
       <div class="stat-card politicians">
         <div class="stat-value politicians">${stats.totalPoliticians}</div>
-        <div class="stat-label">Politicieni ${isFiltered ? 'filtrați' : 'analizați'}</div>
+        <div class="stat-label">${translate(isFiltered ? MSG.POLITICIANS_FILTERED : MSG.POLITICIANS_ANALYZED)}</div>
       </div>
       <div class="stat-card credibility-politicians">
         <div class="stat-value credibility-politicians">${stats.avgPoliticianCredibility}%</div>
-        <div class="stat-label">Credibilitate medie politicieni</div>
+        <div class="stat-label">${translate(MSG.AVG_POLITICIAN_CREDIBILITY)}</div>
       </div>
       <div class="stat-card credibility-statements">
         <div class="stat-value credibility-statements">${stats.avgStatementCredibility}%</div>
-        <div class="stat-label">Credibilitate medie declarații</div>
+        <div class="stat-label">${translate(MSG.AVG_STATEMENT_CREDIBILITY)}</div>
       </div>
       <div class="stat-card total-statements">
         <div class="stat-value total-statements">${stats.totalStatements.toLocaleString()}</div>
-        <div class="stat-label">Total declarații</div>
+        <div class="stat-label">${translate(MSG.TOTAL_STATEMENTS)}</div>
       </div>
       <div class="stat-card true-statements">
         <div class="stat-value true-statements">${stats.totalTrue.toLocaleString()}</div>
-        <div class="stat-label">Declarații adevărate</div>
+        <div class="stat-label">${translate(MSG.TRUE_STATEMENTS)}</div>
       </div>
       <div class="stat-card partial-true">
         <div class="stat-value partial-true">${stats.totalPartialTrue.toLocaleString()}</div>
-        <div class="stat-label">Parțial adevărate</div>
+        <div class="stat-label">${translate(MSG.PARTIAL_TRUE_STATEMENTS)}</div>
       </div>
       <div class="stat-card truncated">
         <div class="stat-value truncated">${stats.totalTruncated.toLocaleString()}</div>
-        <div class="stat-label">Trunchiate</div>
+        <div class="stat-label">${translate(MSG.TRUNCATED_STATEMENTS)}</div>
       </div>
       <div class="stat-card false-statements">
         <div class="stat-value false-statements">${stats.totalFalse.toLocaleString()}</div>
-        <div class="stat-label">Declarații false</div>
+        <div class="stat-label">${translate(MSG.FALSE_STATEMENTS)}</div>
       </div>
     `;
   }
@@ -222,7 +225,7 @@ export class DashboardApp {
     
     const isFiltered = partyFilter || credibilityFilter > 0 || nameFilter || minStatementsFilter > 0;
     
-    this.chartsManager.updateChartTitle('#partyChart', isFiltered);
+    this.chartsManager.updateChartTitle(isFiltered);
   }
 
   /**
@@ -234,6 +237,19 @@ export class DashboardApp {
     this.generatePartyChart();
     this.generateTable();
     this.updateChartTitles();
+  }
+
+  /**
+   * Update all static HTML elements marked with data-i18n attributes
+   */
+  translateStaticContent() {
+    document.title = translate(MSG.PAGE_TITLE);
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = translate(el.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      el.placeholder = translate(el.dataset.i18nPlaceholder);
+    });
   }
 
   /**
@@ -257,7 +273,7 @@ export class DashboardApp {
     const statusZone = document.querySelector('.status-zone');
     if (statusZone) {
       statusZone.innerHTML = `
-        <div style="font-size: 1.2em; margin-bottom: 10px;">❌ Eroare la încărcarea datelor</div>
+        <div style="font-size: 1.2em; margin-bottom: 10px;">${translate(MSG.ERROR_LOADING_TITLE)}</div>
         <div style="font-size: 0.9em; opacity: 0.9;">${message}</div>
       `;
       statusZone.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
