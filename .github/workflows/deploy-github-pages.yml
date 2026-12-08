@@ -25,57 +25,58 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
-          
+          node-version: '22'
+
       - name: Install minification tools
         run: |
           npm install -g terser csso-cli html-minifier-terser
-        
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
-        
+
       - name: Copy and minify dashboard files
         run: |
           mkdir -p _site
-          
+
           # Copy and minify HTML files directly to root
           find dashboard -name "*.html" -exec sh -c '
             html-minifier-terser --collapse-whitespace --remove-comments --minify-css true --minify-js true --preserve-line-breaks --keep-closing-slash --case-sensitive "$1" -o "_site/$(basename "$1")"
           ' _ {} \;
-          
+
           # Ensure index.html exists and points to political_dashboard.html
           if [ ! -f "_site/index.html" ]; then
             cp "_site/political_dashboard.html" "_site/index.html"
           fi
-          
+
           # Copy and minify CSS files directly to root
           find dashboard -name "*.css" -exec sh -c '
             csso "$1" --output "_site/$(basename "$1")"
           ' _ {} \;
-          
+
           # Copy and minify JS files directly to root (preserve ES6 modules)
-          find dashboard -name "*.js" -exec sh -c '
+          find dashboard -maxdepth 1 -name "*.js" -exec sh -c '
             terser "$1" --compress --mangle --module -o "_site/$(basename "$1")"
           ' _ {} \;
-          
-          # Handle modules directory
-          mkdir -p _site/modules
+
+          # Handle modules directory - preserve subdirectory structure
           find dashboard/modules -name "*.js" -exec sh -c '
-            terser "$1" --compress --mangle --module -o "_site/modules/$(basename "$1")"
+            relpath="${1#dashboard/}"
+            mkdir -p "_site/$(dirname "$relpath")"
+            terser "$1" --compress --mangle --module -o "_site/$relpath"
           ' _ {} \;
-          
+
           # Copy CSV data directly to root
-          find dashboard -name "*.csv" -exec cp {} _site/ \;
-          
+          find dashboard -maxdepth 1 -name "*.csv" -exec cp {} _site/ \;
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: '_site'
-          
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
