@@ -121,9 +121,9 @@ Adrian Ionuț Chesnoiu,PSD,https://www.factual.ro/persoane/adrian-ionut-chesnoiu
 Ilie Bolojan,PNL,https://www.factual.ro/persoane/ilie-bolojan/,74.32%,38,1,1,7,13,16
 Dragoș Pîslaru,REPER,https://www.factual.ro/persoane/dragos-pislaru/,72.73%,11,0,0,2,6,3
 Klaus Iohannis,PNL,https://www.factual.ro/persoane/klaus-iohannis/,72.56%,41,0,5,5,10,21
-Cătălin Predoiu,PNL,https://www.factual.ro/persoane/catalin-predoiu/,72.22%,9,0,2,0,2,5
 Ciprian Ciucu,PNL,https://www.factual.ro/persoane/ciprian-ciucu/,71.43%,15,1,0,4,4,6
 Victor Negrescu,PSD,https://www.factual.ro/persoane/victor-negrescu/,71.43%,7,0,0,2,2,3
+Cătălin Predoiu,PNL,https://www.factual.ro/persoane/catalin-predoiu/,67.5%,11,1,2,1,2,5
 Vlad Alexandrescu,USR,https://www.factual.ro/persoane/vlad-alexandrescu/,66.67%,6,0,1,0,4,1
 Stelian Bujduveanu,PNL,https://www.factual.ro/persoane/stelian-bujduveanu/,66.67%,3,0,1,0,0,2
 Mirela Furtună,PSD,https://www.factual.ro/persoane/mirela-furtuna/,66.67%,3,0,0,1,1,1
@@ -220,6 +220,7 @@ Gheorghe Falcă,PNL,https://www.factual.ro/persoane/gheorghe-falca/,33.33%,3,0,1
 Dragos Benea,PSD,https://www.factual.ro/persoane/dragos-benea/,33.33%,3,0,1,1,1,0
 Adrian Streinu Cercel,PSD,https://www.factual.ro/persoane/streinu-cercel/,33.33%,3,0,2,0,0,1
 Traian Băsescu,PMP,https://www.factual.ro/persoane/traian-basescu/,31.82%,11,0,5,3,1,2
+Adrian-George Axinia,AUR,https://www.factual.ro/persoane/adrian-george-axinia/,31.25%,8,0,3,3,1,1
 Mircea Fechet,PNL,https://www.factual.ro/persoane/mircea-fechet/,31.25%,4,0,1,2,1,0
 Marian Oprișan,PSD,https://www.factual.ro/persoane/marian-oprisan/,31.25%,4,0,2,1,0,1
 Eduard Koler,AUR,https://www.factual.ro/persoane/eduard-koler/,31.25%,4,0,2,1,0,1
@@ -231,7 +232,6 @@ Marcel Ciolacu,PSD,https://www.factual.ro/persoane/marcel-ciolacu/,26.86%,95,1,4
 Adrian Câciu,PSD,https://www.factual.ro/persoane/adrian-caciu/,25.0%,10,1,5,2,1,1
 Mihai Tudose,PSD,https://www.factual.ro/persoane/mihai-tudose/,25.0%,8,0,6,0,0,2
 Petre Daea,PSD,https://www.factual.ro/persoane/petre-daea/,25.0%,7,0,2,4,1,0
-Adrian-George Axinia,AUR,https://www.factual.ro/persoane/adrian-george-axinia/,25.0%,7,0,3,3,0,1
 Sorin Cîmpeanu,PNL,https://www.factual.ro/persoane/sorin-cimpeanu/,25.0%,6,0,4,0,2,0
 Cristina Elena Dinu,PSD,https://www.factual.ro/persoane/cristina-elena-dinu/,25.0%,4,0,3,0,0,1
 Viorica Sandu,PSD,https://www.factual.ro/persoane/viorica-sandu/,25.0%,3,1,0,2,0,0
@@ -306,7 +306,6 @@ Liviu Dragnea,PSD,https://www.factual.ro/persoane/liviu-dragnea-3/,15.13%,39,1,2
 Gheorghe Piperea,AUR,https://www.factual.ro/persoane/gheorghe-piperea/,15.0%,15,0,8,6,1,0
 Dan Tanasă,AUR,https://www.factual.ro/persoane/dan-tanasa/,13.89%,9,0,4,5,0,0
 Claudiu-Richard Târziu,ACT,https://www.factual.ro/persoane/claudiu-richard-tarziu/,13.89%,9,0,4,5,0,0
-George Simion,AUR,https://www.factual.ro/persoane/george-simion/,12.5%,65,1,46,12,4,2
 Liviu Pop,PSD,https://www.factual.ro/persoane/liviu-pop/,12.5%,8,0,6,1,1,0
 Luis Lazarus,SOS,https://www.factual.ro/persoane/luis-lazarus/,12.5%,4,0,2,2,0,0
 Violeta Alexandru,USR,https://www.factual.ro/persoane/violeta-alexandru/,12.5%,2,0,1,1,0,0
@@ -315,6 +314,7 @@ Sorin Oprescu,,https://www.factual.ro/persoane/sorin-oprescu/,12.5%,2,0,1,1,0,0
 Raluca Prună,Independent,https://www.factual.ro/persoane/raluca-pruna/,12.5%,2,0,1,1,0,0
 Mugur Cozmanciuc,PNL,https://www.factual.ro/persoane/mugur-cozmanciuc/,12.5%,2,0,1,1,0,0
 Mihail Neamțu,AUR,https://www.factual.ro/persoane/mihail-neamtu/,12.5%,2,0,1,1,0,0
+Georgiana Teodorescu,,https://www.factual.ro/persoane/georgiana-teodorescu/,12.5%,2,0,1,1,0,0
 Gabriela Zoană,PSD,https://www.factual.ro/persoane/gabriela-zoana/,12.5%,2,0,1,1,0,0
 Florin Spătaru,PSD,https://www.factual.ro/persoane/florin-spataru/,12.5%,2,0,1,1,0,0
 Florian Bodog,PSD,https://www.factual.ro/persoane/florian-bodog/,12.5%,2,0,1,1,0,0
@@ -323,6 +323,7 @@ Aurora Tasica Simu,Independent,https://www.factual.ro/persoane/aurora-tasica-sim
 Alin Nica,PNL,https://www.factual.ro/persoane/alin-nica/,12.5%,2,0,1,1,0,0
 Adrian Ioan Veștea,premier desemnat,https://www.factual.ro/persoane/adrian-ioan-vestea/,12.5%,2,0,1,1,0,0
 Cristian Terheș,PNCR,https://www.factual.ro/persoane/cristian-terhes/,10.94%,16,0,11,4,1,0
+George Simion,AUR,https://www.factual.ro/persoane/george-simion/,10.66%,62,1,46,10,4,1
 Florin Barbu,PSD,https://www.factual.ro/persoane/florin-ionut-barbu/,10.29%,17,0,12,4,1,0
 Cristian Popescu Piedone,PUSL,https://www.factual.ro/persoane/cristian-popescu-piedone/,10.0%,5,0,3,2,0,0
 Alin Tișe,PNL,https://www.factual.ro/persoane/alin-tise/,10.0%,5,0,3,2,0,0
@@ -399,7 +400,6 @@ Ioan Rus,PSD,https://www.factual.ro/persoane/ioan-rus/,0.0%,1,0,1,0,0,0
 Ioan Mircea Pașcu,PSD,https://www.factual.ro/persoane/ioan-mircea-pascu/,0.0%,1,0,1,0,0,0
 Ilie Sârbu,PSD,https://www.factual.ro/persoane/ilie-sarbu/,0.0%,1,0,1,0,0,0
 Horia Teodorescu,PSD,https://www.factual.ro/persoane/horia-teodorescu/,0.0%,1,0,1,0,0,0
-Georgiana Teodorescu,,https://www.factual.ro/persoane/georgiana-teodorescu/,0.0%,1,0,1,0,0,0
 Florin Buicu,PSD,https://www.factual.ro/persoane/florin-buicu/,0.0%,1,0,1,0,0,0
 Eugen Pîrvulescu,PNL,https://www.factual.ro/persoane/eugen-pirvulescu/,0.0%,1,0,1,0,0,0
 Emil Radu Moldovan,PSD,https://www.factual.ro/persoane/emil-radu-moldovan/,0.0%,1,0,1,0,0,0
